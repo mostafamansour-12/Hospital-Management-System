@@ -4,7 +4,7 @@ package enums;
  *
  * @author Mostafa
  */
-public enum Rule {
+public enum Role {
     ADMIN,
     DOCTOR,
     RECEPTIONIST,

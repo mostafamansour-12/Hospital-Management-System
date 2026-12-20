@@ -6,18 +6,21 @@ package model;
  */
 public class Doctor extends Person {
     private String specialization;
-    private String departmentid;
+    private String departmentId;
     private int appointmentDuration;
-    private int consultationFee;
+    private double consultationFee;
     private Boolean isActive;
+    private WorkingSchedule workingSchedule;
 
-    public Doctor(String name, String id, String specialization, 
-                String departmentid, int appointmentDuration, int consultationFee) {
-        super(name, id);
+    public Doctor(String id, String name, String phone, String departmentId, 
+                String specialization, double consultationFee, 
+                int appointmentDuration, WorkingSchedule workingSchedule) {
+        super(name, id, phone);
         this.specialization = specialization;
-        this.departmentid = departmentid;
+        this.departmentId = departmentId;
         this.appointmentDuration = appointmentDuration;
         this.consultationFee = consultationFee;
+        this.workingSchedule = workingSchedule;
         this.isActive = true;
     }
 
@@ -25,24 +28,40 @@ public class Doctor extends Person {
         this.isActive = false;
     }
 
+    public void activate() {
+        this.isActive = true;
+    }
+
+    public void setActive(Boolean isActive) {
+        this.isActive = isActive;
+    }
+
     public String getSpecialization() {
         return specialization;
     }
 
-    public String getDepartmentid() {
-        return departmentid;
+    public String getDepartmentId() {
+        return departmentId;
     }
 
     public int getAppointmentDuration() {
         return appointmentDuration;
     }
 
-    public int getConsultationFee() {
+    public double getConsultationFee() {
         return consultationFee;
     }
 
-    public Boolean getIsActive() {
+    public Boolean isActive() {
         return isActive;
     }
     
+    public WorkingSchedule getWorkingSchedule() {
+        return workingSchedule;
+    }
+
+    @Override
+    public String getId() {
+        return super.getId();
+    }
 }

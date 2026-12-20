@@ -6,19 +6,17 @@ package model;
  */
 public class Patient extends Person{
     private String address;
-    private String phoneNumber;
     private String dateOfBirth;
     private String gender;
     private String emergencyContact;
     private String allergies;
     private Boolean isActive;
 
-    public Patient(String name, String id, String address, String phoneNumber
+    public Patient(String name, String id, String phone, String address
                 , String dateOfBirth, String gender, String emergencyContact,
                 String allergies) {
-        super(name, id);
+        super(name, id, phone);
         this.address = address;
-        this.phoneNumber = phoneNumber;
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.emergencyContact = emergencyContact;
@@ -28,10 +26,6 @@ public class Patient extends Person{
 
     public String getAddress() {
         return address;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
     }
 
     public String getDateOfBirth() {

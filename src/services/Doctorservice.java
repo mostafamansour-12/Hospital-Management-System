@@ -8,7 +8,7 @@ import exceptions.PersistenceException;
 import exceptions.ValidationException;
 import model.Doctor;
 import model.WorkingSchedule;
-import storage.DataStore;
+import storage.DataStorage;
 import util.IdGenerator;
 import util.Validator;
 
@@ -17,10 +17,10 @@ import util.Validator;
  * @author Mostafa
  */
 public class Doctorservice {
-    private DataStore<Doctor> doctorStorage;
+    private DataStorage<Doctor> doctorStorage;
     private IdGenerator idGenerator;
 
-    public Doctorservice(DataStore<Doctor> doctorStorage, IdGenerator idGenerator) {
+    public Doctorservice(DataStorage<Doctor> doctorStorage, IdGenerator idGenerator) {
         this.doctorStorage = doctorStorage;
         this.idGenerator = idGenerator;
     }

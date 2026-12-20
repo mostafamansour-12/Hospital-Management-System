@@ -4,7 +4,7 @@ package model;
  *
  * @author Mostafa
  */
-public class Department {
+public class Department implements Identifiable {
     private String name;
     private String id;
 

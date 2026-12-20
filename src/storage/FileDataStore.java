@@ -21,7 +21,7 @@ import model.Identifiable;
  *
  * @author Mostafa
  */
-public class FileDataStore<T extends Identifiable & Serializable> implements DataStore<T> {
+public class FileDataStore<T extends Identifiable & Serializable> implements DataStorage<T> {
     private final String filePath;
     private final Map<String, T> items = new LinkedHashMap<>();
     private String loadError = null;

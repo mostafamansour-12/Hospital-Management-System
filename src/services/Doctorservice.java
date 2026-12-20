@@ -35,8 +35,8 @@ public class Doctorservice {
     public void editDoctor(Doctor doctor)
             throws EntityNotFoundException, ValidationException, PersistenceException {
         Doctor old = getDoctor(doctor.getId());
-        checkFields(doctor.getName(), doctor.getPhone(), doctor.getDepartmentId(), doctor.getSpecialty(),
-                doctor.getConsultationFee(), doctor.getAppointmentDurationMinutes(), doctor.getSchedule());
+        checkFields(doctor.getName(), doctor.getPhone(), doctor.getDepartmentId(), doctor.getSpecialization(),
+                doctor.getConsultationFee(), doctor.getAppointmentDuration(), doctor.getWorkingSchedule());
         doctor.setActive(old.isActive());
         doctorStorage.save(doctor);
     }

@@ -53,17 +53,16 @@ public class FileDataStore<T extends Identifiable & Serializable> implements Dat
         return loadError;
     }
 
-    @Override
-    public void save(T entity) throws PersistenceException{
+        @Override
+    public synchronized void save(T entity) throws PersistenceException {
         T existing = items.get(entity.getId());
-        try{
+        items.put(entity.getId(), entity);
+        try {
             writeToFile();
-        }
-        catch(PersistenceException e){
-            if(existing == null){
+        } catch (PersistenceException e) {
+            if (existing == null) {
                 items.remove(entity.getId());
-            }
-            else{
+            } else {
                 items.put(entity.getId(), existing);
             }
             throw e;
@@ -71,7 +70,7 @@ public class FileDataStore<T extends Identifiable & Serializable> implements Dat
     }
 
     @Override
-    public void delete(String id) {
+    public synchronized void delete(String id) throws PersistenceException {
         T existing = items.remove(id);
         if (existing == null) {
             return;

@@ -1,6 +1,7 @@
 package storage;
 
 import java.util.List;
+import exceptions.PersistenceException;
 import model.Identifiable;
 
 /**
@@ -8,8 +9,8 @@ import model.Identifiable;
  * @author Mostafa
  */
 public interface DataStore<T extends Identifiable>{
-    void save(T entity);
-    void delete(String id);
+    void save(T entity) throws PersistenceException;
+    void delete(String id) throws PersistenceException;
     List<T> findAll();
     T findById(String id);
 }
